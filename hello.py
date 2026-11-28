@@ -1,103 +1,64 @@
 
-import json
 from pprint import pprint
 
-from src.tools.registry import (
-    get_tool_schemas,
-    execute_tool
+from src.llm.groq_provider import GroqProvider
+from src.runtime.tool_loop import run_tool_loop
+
+
+llm = GroqProvider()
+
+
+print("TEST 1: Calculator agent")
+
+result = run_tool_loop(
+    llm=llm,
+    system_prompt=(
+        "You are a mathematical assistant. "
+        "Always use the calculator for arithmetic."
+    ),
+    user_prompt="Calculate 137 * 849 + 67.",
+    allowed_tools=["calculator"]
 )
 
-
-allowed_tools = ["calculator", "csv_lookup"]
-
-
-print("TEST 1: Tool discovery")
-
-schemas = get_tool_schemas(allowed_tools)
-
-print(json.dumps(schemas, indent=4))
+print("ANSWER:", result.answer)
+print("LLM CALLS:", result.llm_calls)
+pprint(result.tool_history)
 
 
-print("\nTEST 2: Calculator execution")
+print("\nTEST 2: Procurement agent")
 
-pprint(execute_tool(
-    name="calculator",
-    arguments={
-        "expression": "15 * 450 + 5 * 1200"
-    },
-    allowed_tools=allowed_tools
-))
-
-
-print("\nTEST 3: CSV lookup execution")
-
-pprint(execute_tool(
-    name="csv_lookup",
-    arguments={
-        "filename": "catalogue.csv",
-        "column": "item_id",
-        "value": "P002"
-    },
-    allowed_tools=allowed_tools,
+result = run_tool_loop(
+    llm=llm,
+    system_prompt=(
+        "You are a procurement assistant. "
+        "Product information is in catalogue.csv. "
+        "The columns are item_id, name and price. "
+        "Use csv_lookup to obtain exact product prices. "
+        "Use calculator to calculate totals. "
+        "Do not invent prices."
+    ),
+    user_prompt=(
+        "What is the total cost of "
+        "15 oil filters and 5 fuel pumps?"
+    ),
+    allowed_tools=["csv_lookup", "calculator"],
     document_dir="sampledocs"
-))
+)
+
+print("ANSWER:", result.answer)
+print("LLM CALLS:", result.llm_calls)
+pprint(result.tool_history)
 
 
-print("\nTEST 4: Unauthorized tool")
+print("\nTEST 3: Agent without tools")
 
-pprint(execute_tool(
-    name="weather",
-    arguments={"city": "Chennai"},
-    allowed_tools=allowed_tools
-))
+result = run_tool_loop(
+    llm=llm,
+    system_prompt="You are a helpful assistant.",
+    user_prompt="Explain what RAG means in one sentence.",
+    allowed_tools=[]
+)
 
-
-print("\nTEST 5: Unknown tool")
-
-pprint(execute_tool(
-    name="send_email",
-    arguments={},
-    allowed_tools=allowed_tools
-))
-
-
-print("\nTEST 6: Invalid argument type")
-
-pprint(execute_tool(
-    name="calculator",
-    arguments={"expression": 123},
-    allowed_tools=allowed_tools
-))
-
-
-print("\nTEST 7: Attempt to override document directory")
-
-pprint(execute_tool(
-    name="csv_lookup",
-    arguments={
-        "filename": "catalogue.csv",
-        "column": "item_id",
-        "value": "P002",
-        "document_dir": "../../"
-    },
-    allowed_tools=allowed_tools,
-    document_dir="sampledocs"
-))
-
-
-print("\nTEST 8: Tool execution failure")
-
-pprint(execute_tool(
-    name="calculator",
-    arguments={"expression": "10 / 0"},
-    allowed_tools=allowed_tools
-))
-
-
-print("\nTEST 9: Current date execution")
-
-pprint(execute_tool(
-    name="current_date",
-    arguments={},
-    allowed_tools=["current_date"]
-))
+print("ANSWER:", result.answer)
+print("LLM CALLS:", result.llm_calls)
+pprint(result.tool_history)

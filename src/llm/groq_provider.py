@@ -12,7 +12,8 @@ from groq import (
     APIStatusError
 )
 
-from src.llm.base import BaseLLM
+from src.llm.base import BaseLLM, ToolCall, LLMResponse
+from typing import Any
 
 from src.llm.error_handling import (
     LLMRateLimitError,
@@ -134,3 +135,61 @@ class GroqProvider(BaseLLM):
             )
 
         return answer.strip()
+    
+
+    def chat(
+        self,
+        messages: list[dict[str, Any]],
+        tools: list[dict] | None = None,
+        temperature: float = 0.0,
+        max_tokens: int = 2048
+    ) -> LLMResponse:
+
+        request_params = {
+            "model": self.model,
+            "messages": messages,
+            "temperature": temperature,
+            "max_completion_tokens": max_tokens
+        }
+
+        if tools:
+
+            request_params["tools"] = tools
+
+            request_params["tool_choice"] = "auto"
+
+        response = self.client.chat.completions.create(
+            **request_params
+        )
+
+        if not response.choices:
+            raise RuntimeError("LLM returned no choices.")
+
+        choice = response.choices[0]
+
+        if choice.finish_reason == "length":
+            raise RuntimeError("LLM response was truncated.")
+
+        message = choice.message
+
+        tool_calls = []
+
+        for call in message.tool_calls or []:
+
+            tool_calls.append(
+                ToolCall(
+                    id=call.id,
+                    name=call.function.name,
+                    arguments=call.function.arguments
+                )
+            )
+
+        if not message.content and not tool_calls:
+            raise RuntimeError("LLM returned an empty response.")
+
+        return LLMResponse(
+            content=message.content,
+            tool_calls=tool_calls,
+            finish_reason=choice.finish_reason
+        )
+
