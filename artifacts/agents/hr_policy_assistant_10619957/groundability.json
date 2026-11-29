@@ -1,0 +1,87 @@
+{
+    "assessments": [
+        {
+            "topic": "leave",
+            "status": "supported",
+            "reason": "The retrieved documents contain explicit information about leave policies, including annual leave entitlement, sick leave, carry‑forward rules, and approval procedures.",
+            "evidence": [
+                "Annual Leave Full-time employees receive 20 days of paid annual leave per calendar year.",
+                "Leave Approval Annual leave requests must be submitted at least seven calendar days in advance and approved by the reporting manager.",
+                "Probation Leave Employees on probation may take paid sick leave but cannot take paid annual leave until probation is completed."
+            ]
+        },
+        {
+            "topic": "probation",
+            "status": "supported",
+            "reason": "The evidence documents contain explicit statements about probation requirements, duration, extensions, notice periods, and leave restrictions.",
+            "evidence": [
+                "Probation All new full-time employees must complete a six-month probation period.",
+                "Probation Extension The reporting manager may recommend a probation extension of up to three months.",
+                "Employees on probation must provide 15 calendar days of notice.",
+                "Probation Leave Employees on probation may take paid sick leave but cannot take paid annual leave until probation is completed."
+            ]
+        },
+        {
+            "topic": "working hours",
+            "status": "supported",
+            "reason": "The employment policy document explicitly states the standard working hours.",
+            "evidence": [
+                "Standard working hours are 9 AM to 6 PM, Monday through Friday, including a one-hour lunch break."
+            ]
+        },
+        {
+            "topic": "notice periods",
+            "status": "unverified",
+            "reason": "The model claimed support but provided no verifiable evidence quotation.",
+            "evidence": []
+        },
+        {
+            "topic": "remote work",
+            "status": "supported",
+            "reason": "The policy documents state that confirmed employees are allowed to work remotely up to two days per week with manager approval.",
+            "evidence": [
+                "Remote Work Confirmed employees may work remotely up to two days per week with manager approval."
+            ]
+        },
+        {
+            "topic": "insurance",
+            "status": "supported",
+            "reason": "The evidence explicitly states that full‑time employees receive health insurance coverage.",
+            "evidence": [
+                "Health Insurance Full-time employees receive health insurance coverage of INR 500000 per year from their first day of employment."
+            ]
+        },
+        {
+            "topic": "allowances",
+            "status": "supported",
+            "reason": "The evidence documents contain explicit statements about learning and meal allowances for employees.",
+            "evidence": [
+                "Learning Allowance Confirmed employees receive an annual learning allowance of INR 15000.",
+                "Meal Allowance Employees working from the office receive a meal allowance of INR 150 per working day."
+            ]
+        },
+        {
+            "topic": "performance reviews",
+            "status": "supported",
+            "reason": "The evidence explicitly states the schedule of performance reviews.",
+            "evidence": [
+                "Performance Reviews Performance reviews take place twice a year, in June and December."
+            ]
+        }
+    ],
+    "supported_topics": [
+        "leave",
+        "probation",
+        "working hours",
+        "remote work",
+        "insurance",
+        "allowances",
+        "performance reviews"
+    ],
+    "partially_supported_topics": [],
+    "unverified_topics": [
+        "notice periods"
+    ],
+    "coverage_score": 0.875,
+    "ready_for_generation": true
+}

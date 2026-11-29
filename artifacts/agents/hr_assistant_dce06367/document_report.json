@@ -1,0 +1,23 @@
+{
+    "document_dir": "C:\\Users\\vhari\\ForgeAI\\sampledocs\\hr",
+    "total_files": 1,
+    "processed_files": 1,
+    "readable_files": 1,
+    "empty_files": 0,
+    "failed_files": 0,
+    "total_words": 16,
+    "documents": [
+        {
+            "filename": "policy.txt",
+            "file_path": "C:\\Users\\vhari\\ForgeAI\\sampledocs\\hr\\policy.txt",
+            "file_type": ".txt",
+            "size_bytes": 100,
+            "section_count": 1,
+            "word_count": 16,
+            "is_empty": false,
+            "preview": "Employees are entitled to 20 days of annual leave. Employees must complete six months of probation.",
+            "preview_truncated": false
+        }
+    ],
+    "errors": []
+}

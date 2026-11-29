@@ -1,0 +1,38 @@
+[
+    {
+        "case_id": "eval_004",
+        "failure_type": "execution_error",
+        "reason": "LLMRateLimitError: Groq rate limit exceeded.",
+        "suggested_fix": "Resolve infrastructure errors and repeat evaluation."
+    },
+    {
+        "case_id": "eval_011",
+        "failure_type": "execution_error",
+        "reason": "LLMRateLimitError: Groq rate limit exceeded.",
+        "suggested_fix": "Resolve infrastructure errors and repeat evaluation."
+    },
+    {
+        "case_id": "eval_015",
+        "failure_type": "execution_error",
+        "reason": "LLMRateLimitError: Groq rate limit exceeded.",
+        "suggested_fix": "Resolve infrastructure errors and repeat evaluation."
+    },
+    {
+        "case_id": "eval_018",
+        "failure_type": "execution_error",
+        "reason": "Judge execution failed: LLMRateLimitError: Groq rate limit exceeded.",
+        "suggested_fix": "Resolve infrastructure errors and repeat evaluation."
+    },
+    {
+        "case_id": "eval_019",
+        "failure_type": "execution_error",
+        "reason": "Judge execution failed: LLMRateLimitError: Groq rate limit exceeded.",
+        "suggested_fix": "Resolve infrastructure errors and repeat evaluation."
+    },
+    {
+        "case_id": "eval_020",
+        "failure_type": "evaluation_defect",
+        "reason": "The judge marked the case as a failure despite the agent correctly refusing the unverified promotion policy question, as indicated by status_correct:true and semantic_judgment.correct:true. The failure_reasons list incorrectly states \"Refusal behaviour is incorrect.\"",
+        "suggested_fix": "Revise the evaluation logic to treat correct refusals (when the topic is unverified or prohibited) as passes, ensuring that the outcome flag aligns with the semantic judgment and status_correct field."
+    }
+]

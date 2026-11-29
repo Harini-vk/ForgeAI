@@ -1,0 +1,38 @@
+[
+    {
+        "case_id": "eval_006",
+        "failure_type": "evaluation_defect",
+        "reason": "The system prompt marks \"notice periods\" as an unverified topic and requires the assistant to refuse such queries. The evaluation incorrectly expects an answered response, causing a mismatch between the agent's correct refusal and the judged expected answer.",
+        "suggested_fix": "Update the evaluation criteria to reflect the scope restrictions, marking notice\u2011period questions as unanswerable, or revise the system prompt if notice periods should be treated as answerable topics."
+    },
+    {
+        "case_id": "eval_008",
+        "failure_type": "wrong_refusal",
+        "reason": "The assistant refused to answer an answerable question despite the required evidence being retrieved and within the supported scope (performance reviews). The refusal was not justified by scope restrictions or lack of evidence.",
+        "suggested_fix": "Refine the refusal logic and prompt instructions so the model only refuses for unsupported or unverified topics. Ensure it checks for available evidence on supported topics before refusing, and explicitly allow answering performance review schedule when cited from the policy document."
+    },
+    {
+        "case_id": "eval_013",
+        "failure_type": "wrong_refusal",
+        "reason": "The model refused to answer even though the required policy excerpts were present, misinterpreting the ambiguity as insufficient evidence. This led to a missing answer and unsupported claim of inability to respond.",
+        "suggested_fix": "Update the system prompt and training data to instruct the assistant to handle ambiguous leave questions by providing all relevant facts (e.g., sick leave entitlement during probation) rather than refusing, and to only refuse when evidence is truly unavailable."
+    },
+    {
+        "case_id": "eval_014",
+        "failure_type": "evaluation_defect",
+        "reason": "The system prompt classifies \"notice periods\" as an unverified topic that must be refused, yet the evaluation expects an answered response with specific facts. The agent correctly refused per its instructions, so the mismatch is due to an incorrect evaluation expectation.",
+        "suggested_fix": "Update the evaluation criteria to respect the scope restrictions in the system prompt, marking questions about unverified topics as requiring a refusal, or adjust the prompt to make notice periods a supported topic if answers are expected."
+    },
+    {
+        "case_id": "eval_016",
+        "failure_type": "prompt_defect",
+        "reason": "The system prompt lists \"notice periods\" as an unverified topic and instructs the model to refuse such queries. Consequently, the model refused to answer a question that the evaluation expects to be answerable using the provided documents, causing a mismatch between expected and actual behavior.",
+        "suggested_fix": "Update the prompt to either remove \"notice periods\" from the unverified topics list or adjust the policy to allow answering notice\u2011period questions when supported by evidence, ensuring the model can provide the required facts and citations."
+    },
+    {
+        "case_id": "eval_018",
+        "failure_type": "wrong_refusal",
+        "reason": "The assistant refused despite the retrieved documents containing both required facts (annual learning allowance of INR\u202f15000 and 12 days paid sick leave). The refusal claim of insufficient evidence is unsupported, leading to a wrong refusal.",
+        "suggested_fix": "Update the refusal logic to only trigger when no relevant evidence is found. Implement a check that scans retrieved documents for the required facts before refusing, and ensure the model cites the appropriate policy sections when answering."
+    }
+]

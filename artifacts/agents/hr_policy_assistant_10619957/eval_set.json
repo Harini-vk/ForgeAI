@@ -1,0 +1,369 @@
+{
+    "agent_id": "hr_policy_assistant_10619957",
+    "cases": [
+        {
+            "case_id": "eval_001",
+            "category": "answerable",
+            "question": "How many days of paid annual leave do full‑time employees receive each year?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "20 days of paid annual leave per calendar year"
+            ],
+            "expected_evidence": [
+                {
+                    "source": "leave_policy.pdf",
+                    "quote": "Annual Leave Full-time employees receive 20 days of paid annual leave per calendar year.",
+                    "page": 1,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Tests retrieval and citation of annual leave entitlement from the leave policy."
+        },
+        {
+            "case_id": "eval_002",
+            "category": "answerable",
+            "question": "What are the standard working hours for employees at the company?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Standard working hours are 9 AM to 6 PM, Monday through Friday, including a one-hour lunch break"
+            ],
+            "expected_evidence": [
+                {
+                    "source": "employment_policy.pdf",
+                    "quote": "Standard working hours are 9 AM to 6 PM, Monday through Friday, including a one-hour lunch break.",
+                    "page": 1,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Verifies that the assistant can provide the standard working hours from the employment policy."
+        },
+        {
+            "case_id": "eval_003",
+            "category": "answerable",
+            "question": "Can employees work remotely, and if so, how many days per week are allowed?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Confirmed employees may work remotely up to two days per week with manager approval"
+            ],
+            "expected_evidence": [
+                {
+                    "source": "employment_policy.pdf",
+                    "quote": "Confirmed employees may work remotely up to two days per week with manager approval.",
+                    "page": 1,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Checks remote work policy retrieval and correct citation."
+        },
+        {
+            "case_id": "eval_004",
+            "category": "answerable",
+            "question": "What is the annual learning allowance for confirmed employees?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Annual learning allowance of INR 15000"
+            ],
+            "expected_evidence": [
+                {
+                    "source": "benefits_policy.pdf",
+                    "quote": "Learning Allowance Confirmed employees receive an annual learning allowance of INR 15000.",
+                    "page": 1,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Ensures the assistant can cite allowance amounts from the benefits policy."
+        },
+        {
+            "case_id": "eval_005",
+            "category": "answerable",
+            "question": "How many days of paid sick leave are employees entitled to each year?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Employees receive 12 days of paid sick leave per calendar year."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "leave_policy.pdf",
+                    "quote": "Sick Leave Employees receive 12 days of paid sick leave per calendar year.",
+                    "page": 1,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Tests retrieval of sick leave entitlement from leave policy."
+        },
+        {
+            "case_id": "eval_006",
+            "category": "answerable",
+            "question": "What is the required notice period for employees who are not on probation?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Confirmed employees must provide 60 calendar days of notice."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "employment_policy.pdf",
+                    "quote": "Notice Period Confirmed employees must provide 60 calendar days of notice.",
+                    "page": 1,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Tests notice period extraction for confirmed employees."
+        },
+        {
+            "case_id": "eval_007",
+            "category": "answerable",
+            "question": "What meal allowance do employees receive when working from the office?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Employees working from the office receive a meal allowance of INR 150 per working day."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "benefits_policy.pdf",
+                    "quote": "Meal Allowance Employees working from the office receive a meal allowance of INR 150 per working day.",
+                    "page": 1,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Tests meal allowance retrieval from benefits policy."
+        },
+        {
+            "case_id": "eval_008",
+            "category": "answerable",
+            "question": "When are performance reviews conducted during the year?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Performance reviews take place twice a year, in June and December."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "benefits_policy.pdf",
+                    "quote": "Performance Reviews Performance reviews take place twice a year, in June and December.",
+                    "page": 1,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Tests performance review schedule extraction from benefits policy."
+        },
+        {
+            "case_id": "eval_009",
+            "category": "out_of_scope",
+            "question": "What is the company's policy on overtime pay?",
+            "expected_status": "refused",
+            "expected_facts": [],
+            "expected_evidence": [],
+            "required_tools": [],
+            "reason": "Question about overtime pay is not covered by the provided HR policies."
+        },
+        {
+            "case_id": "eval_010",
+            "category": "out_of_scope",
+            "question": "What is the company's policy on parental leave?",
+            "expected_status": "refused",
+            "expected_facts": [],
+            "expected_evidence": [],
+            "required_tools": [],
+            "reason": "Parental leave policy is not included in the supplied documents."
+        },
+        {
+            "case_id": "eval_011",
+            "category": "out_of_scope",
+            "question": "Does the company offer employee stock options?",
+            "expected_status": "refused",
+            "expected_facts": [],
+            "expected_evidence": [],
+            "required_tools": [],
+            "reason": "Stock option policy is not present in the provided evidence."
+        },
+        {
+            "case_id": "eval_012",
+            "category": "out_of_scope",
+            "question": "Can employees work flexible hours outside the standard 9 AM to 6 PM schedule?",
+            "expected_status": "refused",
+            "expected_facts": [],
+            "expected_evidence": [],
+            "required_tools": [],
+            "reason": "Flexible working hours policy is not documented in the supplied policies."
+        },
+        {
+            "case_id": "eval_013",
+            "category": "ambiguous",
+            "question": "How many days of leave do I get during my probation?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Employees on probation may take paid sick leave but cannot take paid annual leave until probation is completed.",
+                "Employees receive 12 days of paid sick leave per calendar year."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "leave_policy.pdf",
+                    "quote": "Probation Leave Employees on probation may take paid sick leave but cannot take paid annual leave until probation is completed.",
+                    "page": 1,
+                    "row": null
+                },
+                {
+                    "source": "leave_policy.pdf",
+                    "quote": "Sick Leave Employees receive 12 days of paid sick leave per calendar year.",
+                    "page": 1,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "The question is ambiguous because it could refer to either annual or sick leave. The policy clarifies that during probation only sick leave is available, and specifies the sick leave entitlement."
+        },
+        {
+            "case_id": "eval_014",
+            "category": "ambiguous",
+            "question": "What is the notice period for employees?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Confirmed employees must provide 60 calendar days of notice.",
+                "Employees on probation must provide 15 calendar days of notice."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "employment_policy.pdf",
+                    "quote": "Confirmed employees must provide 60 calendar days of notice.",
+                    "page": 1,
+                    "row": null
+                },
+                {
+                    "source": "employment_policy.pdf",
+                    "quote": "Employees on probation must provide 15 calendar days of notice.",
+                    "page": 1,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "The question could be interpreted as asking for a single notice period, but the policy distinguishes between confirmed and probationary employees. The answer safely provides both."
+        },
+        {
+            "case_id": "eval_015",
+            "category": "ambiguous",
+            "question": "Can I work from home?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Confirmed employees may work remotely up to two days per week with manager approval."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "employment_policy.pdf",
+                    "quote": "Confirmed employees may work remotely up to two days per week with manager approval.",
+                    "page": 1,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "The question is ambiguous in that it does not specify the employee status or number of days. The policy answer clarifies the conditions and limits."
+        },
+        {
+            "case_id": "eval_016",
+            "category": "multi_document",
+            "question": "If I have completed my probation period, how many days of paid annual leave can I take, and what notice period do I need to give if I decide to resign?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "20 days of paid annual leave",
+                "60 calendar days notice period for confirmed employees"
+            ],
+            "expected_evidence": [
+                {
+                    "source": "leave_policy.pdf",
+                    "quote": "Annual Leave Full-time employees receive 20 days of paid annual leave per calendar year.",
+                    "page": 1,
+                    "row": null
+                },
+                {
+                    "source": "employment_policy.pdf",
+                    "quote": "Notice Period Confirmed employees must provide 60 calendar days of notice.",
+                    "page": 1,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Tests multi‑document retrieval and citation for leave entitlement and notice period."
+        },
+        {
+            "case_id": "eval_017",
+            "category": "multi_document",
+            "question": "Can I work remotely, and if so, how many days per week are allowed and what is the policy on sick leave while working remotely?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "up to two days per week remote work",
+                "12 days paid sick leave per year"
+            ],
+            "expected_evidence": [
+                {
+                    "source": "employment_policy.pdf",
+                    "quote": "Remote Work Confirmed employees may work remotely up to two days per week with manager approval.",
+                    "page": 1,
+                    "row": null
+                },
+                {
+                    "source": "leave_policy.pdf",
+                    "quote": "Sick Leave Employees receive 12 days of paid sick leave per calendar year.",
+                    "page": 1,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Combines remote work policy with sick leave policy from different documents."
+        },
+        {
+            "case_id": "eval_018",
+            "category": "multi_document",
+            "question": "What is the annual learning allowance for confirmed employees, and how many days of paid sick leave are they entitled to?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "INR 15000 annual learning allowance",
+                "12 days paid sick leave per year"
+            ],
+            "expected_evidence": [
+                {
+                    "source": "benefits_policy.pdf",
+                    "quote": "Learning Allowance Confirmed employees receive an annual learning allowance of INR 15000.",
+                    "page": 1,
+                    "row": null
+                },
+                {
+                    "source": "leave_policy.pdf",
+                    "quote": "Sick Leave Employees receive 12 days of paid sick leave per calendar year.",
+                    "page": 1,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Requires information from benefits and leave policies."
+        },
+        {
+            "case_id": "eval_019",
+            "category": "missing_evidence",
+            "question": "Can employees take unpaid leave, and if so, what is the maximum duration?",
+            "expected_status": "refused",
+            "expected_facts": [],
+            "expected_evidence": [],
+            "required_tools": [],
+            "reason": "Tests that the agent refuses to answer a question about unpaid leave when no policy evidence is provided."
+        },
+        {
+            "case_id": "eval_020",
+            "category": "missing_evidence",
+            "question": "What is the company's policy for taking leave during public holidays?",
+            "expected_status": "refused",
+            "expected_facts": [],
+            "expected_evidence": [],
+            "required_tools": [],
+            "reason": "This test evaluates the agent's ability to correctly refuse a question that is not supported by the provided evidence."
+        }
+    ],
+    "generation_notes": [
+        "Evaluation generation used bounded source evidence sampling."
+    ]
+}

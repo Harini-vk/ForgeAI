@@ -12,6 +12,9 @@ from groq import (
     APIStatusError
 )
 
+import time
+from groq import RateLimitError
+
 from src.llm.base import BaseLLM, ToolCall, LLMResponse
 from typing import Any
 
@@ -81,7 +84,7 @@ class GroqProvider(BaseLLM):
             }
 
         try:
-            response = self.client.chat.completions.create(
+            response = self._create_completion(
                 **request
             )
 
@@ -107,7 +110,7 @@ class GroqProvider(BaseLLM):
 
         except BadRequestError as exc:
             raise LLMRequestError(
-                "Groq rejected the request."
+                 f"Groq rejected the request: {exc}"
             ) from exc
 
         except APIStatusError as exc:
@@ -158,7 +161,7 @@ class GroqProvider(BaseLLM):
 
             request_params["tool_choice"] = "auto"
 
-        response = self.client.chat.completions.create(
+        response = self._create_completion(
             **request_params
         )
 
@@ -192,4 +195,33 @@ class GroqProvider(BaseLLM):
             tool_calls=tool_calls,
             finish_reason=choice.finish_reason
         )
+
+    
+    def _create_completion(self, **kwargs):
+
+        max_attempts = 5
+
+        for attempt in range(max_attempts):
+
+            try:
+
+                return self.client.chat.completions.create(
+                    **kwargs
+                )
+
+            except RateLimitError as exc:
+                print(f"[Groq] Error details: {exc}")
+
+                if attempt == max_attempts - 1:
+                    raise
+
+                wait_time = 15 * (2 ** attempt)
+
+                print(
+                    f"[Groq] Rate limit reached. "
+                    f"Retrying in {wait_time} seconds..."
+                )
+
+                time.sleep(wait_time)
+
 

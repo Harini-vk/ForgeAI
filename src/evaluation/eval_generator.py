@@ -24,6 +24,12 @@ from src.evaluation.eval_validator import (
     validate_evaluation_set
 )
 
+import time
+
+from src.llm.error_handling import (
+    LLMRequestError,
+    LLMRateLimitError
+)
 
 def collect_source_evidence(
     document_dir: str
@@ -324,7 +330,7 @@ def generate_eval_batch(
             ensure_ascii=False
         ),
 
-        temperature=0.0,
+        temperature=0.3,
 
         max_tokens=4096,
 
@@ -414,33 +420,66 @@ def generate_evaluation_set(
             f"{category} cases..."
         )
 
+        
         accepted_count = 0
         attempts = 0
 
+        # Allow enough requests for smaller batches
+        attempt_limit = (
+            (target_count + 3) // 4
+        ) * max_attempts
+
         while (
             accepted_count < target_count
-            and attempts < max_attempts
+            and attempts < attempt_limit
         ):
 
             attempts += 1
 
-            remaining = (
-                target_count - accepted_count
+            remaining = min(
+                target_count - accepted_count,
+                4
             )
 
-            batch = generate_eval_batch(
-                llm=llm,
-                definition=definition,
-                requirements=requirements,
-                groundability=groundability,
-                evidence=evidence,
-                category=category,
-                count=remaining,
-                existing_questions=[
-                    case.question
-                    for case in cases
-                ]
+            print(
+                f"Batch attempt {attempts}/{attempt_limit}"
             )
+
+            try:
+
+                batch = generate_eval_batch(
+                    llm=llm,
+                    definition=definition,
+                    requirements=requirements,
+                    groundability=groundability,
+                    evidence=evidence,
+                    category=category,
+                    count=remaining,
+                    existing_questions=[
+                        case.question
+                        for case in cases
+                    ]
+                )
+
+            except LLMRateLimitError as exc:
+
+                print("Rate limit encountered:", exc)
+                print("Waiting 60 seconds...")
+
+                time.sleep(60)
+
+                continue
+
+            except (LLMRequestError, ValueError) as exc:
+
+                print("Batch generation failed:", exc)
+                print("Retrying generation...")
+
+                time.sleep(5)
+
+                continue
+
+
 
             for item in batch:
 
@@ -532,7 +571,7 @@ def generate_evaluation_set(
             raise ValueError(
                 f"Could not generate enough "
                 f"{category} cases after "
-                f"{max_attempts} attempts."
+                f"{attempts} attempts."
             )
 
     # Step 4: Construct final evaluation set

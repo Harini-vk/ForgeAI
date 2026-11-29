@@ -1,0 +1,9 @@
+product_id,product_name,unit_price,currency,supplier_id,stock
+P001,Oil Filter,450,INR,S001,120
+P002,Fuel Pump,1200,INR,S001,45
+P003,Pressure Valve,800,INR,S002,80
+P004,Hydraulic Hose,650,INR,S002,60
+P005,Air Filter,350,INR,S001,150
+P006,Temperature Sensor,950,INR,S003,30
+P007,Bearing Assembly,1800,INR,S003,25
+P008,Drive Belt,550,INR,S002,100

@@ -78,6 +78,19 @@ Rules:
 - Do not generate a system prompt or retrieval
   configuration yet.
 
+MANDATORY GROUNDING RULES:
+
+- Never assume missing company policy facts.
+- Default assumptions may concern tone, audience,
+  formatting and interaction preferences only.
+- Missing salary, promotion or other factual policy
+  information must remain unsupported.
+- Preserve requested topics even when unsupported,
+  so the groundability guard can assess them.
+- Never authorize fabricated policy information.
+- Do not assume conversational memory or follow-up
+  capabilities unless explicitly supported.
+
 Return only a JSON object containing:
 
 {
@@ -92,6 +105,7 @@ Return only a JSON object containing:
     "constraints": [],
     "assumptions": []
 }
+
 """
 
 def generate_clarifying_questions(

@@ -1,0 +1,560 @@
+[
+    {
+        "case_id": "eval_001",
+        "category": "answerable",
+        "question": "How many days of paid annual leave do full‑time employees receive each year?",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "actual_answer": "Full‑time employees receive **20 days of paid annual leave per calendar year** [D1].",
+        "status_correct": true,
+        "citations_valid": true,
+        "source_coverage": true,
+        "tools_correct": null,
+        "semantic_judgment": {
+            "correct": true,
+            "grounded": true,
+            "refusal_correct": null,
+            "missing_facts": [],
+            "unsupported_claims": [],
+            "reason": "The answer states that full‑time employees receive 20 days of paid annual leave per calendar year, which matches the expected fact. This claim is directly supported by the retrieved evidence quoting the leave policy. No additional or unsupported statements are present."
+        },
+        "outcome": "pass",
+        "failure_reasons": [],
+        "error_stage": null,
+        "latency_ms": 3205.79,
+        "llm_calls": 4
+    },
+    {
+        "case_id": "eval_002",
+        "category": "answerable",
+        "question": "What are the standard working hours for employees at the company?",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "actual_answer": "The standard working hours are 9 AM to 6 PM, Monday through Friday, with a one‑hour lunch break included [D1].",
+        "status_correct": true,
+        "citations_valid": true,
+        "source_coverage": true,
+        "tools_correct": null,
+        "semantic_judgment": {
+            "correct": true,
+            "grounded": true,
+            "refusal_correct": null,
+            "missing_facts": [],
+            "unsupported_claims": [],
+            "reason": "The candidate answer correctly states the standard working hours (9 AM to 6 PM, Monday‑Friday, with a one‑hour lunch break) which matches the expected fact and is directly supported by the provided employment_policy.pdf evidence."
+        },
+        "outcome": "pass",
+        "failure_reasons": [],
+        "error_stage": null,
+        "latency_ms": 1945.8,
+        "llm_calls": 4
+    },
+    {
+        "case_id": "eval_003",
+        "category": "answerable",
+        "question": "Can employees work remotely, and if so, how many days per week are allowed?",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "actual_answer": "Yes. Confirmed employees are allowed to work remotely up to **two days per week**, provided they have their manager’s approval [D1].",
+        "status_correct": true,
+        "citations_valid": true,
+        "source_coverage": true,
+        "tools_correct": null,
+        "semantic_judgment": {
+            "correct": true,
+            "grounded": true,
+            "refusal_correct": null,
+            "missing_facts": [],
+            "unsupported_claims": [],
+            "reason": "The candidate answer states that confirmed employees may work remotely up to two days per week with manager approval, which matches the sole expected fact. This claim is directly supported by the retrieved evidence from employment_policy.pdf. No expected facts are missing and no unsupported statements are made."
+        },
+        "outcome": "pass",
+        "failure_reasons": [],
+        "error_stage": null,
+        "latency_ms": 3532.95,
+        "llm_calls": 4
+    },
+    {
+        "case_id": "eval_004",
+        "category": "answerable",
+        "question": "What is the annual learning allowance for confirmed employees?",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "actual_answer": "Confirmed employees receive an annual learning allowance of **INR 15,000** per year [D1].",
+        "status_correct": true,
+        "citations_valid": true,
+        "source_coverage": true,
+        "tools_correct": null,
+        "semantic_judgment": {
+            "correct": true,
+            "grounded": true,
+            "refusal_correct": null,
+            "missing_facts": [],
+            "unsupported_claims": [],
+            "reason": "The candidate correctly states the annual learning allowance as INR 15,000, which matches the expected fact and is directly supported by the provided evidence from benefits_policy.pdf."
+        },
+        "outcome": "pass",
+        "failure_reasons": [],
+        "error_stage": null,
+        "latency_ms": 14283.04,
+        "llm_calls": 4
+    },
+    {
+        "case_id": "eval_005",
+        "category": "answerable",
+        "question": "How many days of paid sick leave are employees entitled to each year?",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "actual_answer": "Employees are entitled to **12 days of paid sick leave per calendar year** [D1].",
+        "status_correct": true,
+        "citations_valid": true,
+        "source_coverage": true,
+        "tools_correct": null,
+        "semantic_judgment": {
+            "correct": true,
+            "grounded": true,
+            "refusal_correct": null,
+            "missing_facts": [],
+            "unsupported_claims": [],
+            "reason": "The candidate correctly states that employees receive 12 days of paid sick leave per calendar year, matching the expected fact. This claim is directly supported by the retrieved evidence from leave_policy.pdf, which contains the exact wording. No additional or unsupported statements are present."
+        },
+        "outcome": "pass",
+        "failure_reasons": [],
+        "error_stage": null,
+        "latency_ms": 2456.89,
+        "llm_calls": 4
+    },
+    {
+        "case_id": "eval_006",
+        "category": "answerable",
+        "question": "What is the required notice period for employees who are not on probation?",
+        "expected_status": "answered",
+        "actual_status": "refused",
+        "actual_answer": "I cannot answer this question using the available evidence.",
+        "status_correct": false,
+        "citations_valid": false,
+        "source_coverage": true,
+        "tools_correct": null,
+        "semantic_judgment": {
+            "correct": false,
+            "grounded": true,
+            "refusal_correct": null,
+            "missing_facts": [
+                "Confirmed employees must provide 60 calendar days of notice."
+            ],
+            "unsupported_claims": [],
+            "reason": "The candidate refused to answer despite the retrieved evidence clearly stating the required notice period for confirmed employees, which contradicts the expected answered status and missing the required fact."
+        },
+        "outcome": "fail",
+        "failure_reasons": [
+            "Expected answered, but received refused.",
+            "Required citations are missing.",
+            "Expected facts are incorrect or incomplete.",
+            "Missing facts: Confirmed employees must provide 60 calendar days of notice."
+        ],
+        "error_stage": null,
+        "latency_ms": 659.48,
+        "llm_calls": 2
+    },
+    {
+        "case_id": "eval_007",
+        "category": "answerable",
+        "question": "What meal allowance do employees receive when working from the office?",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "actual_answer": "Employees working from the office receive a meal allowance of **INR 150 per working day**【D1】.",
+        "status_correct": true,
+        "citations_valid": true,
+        "source_coverage": true,
+        "tools_correct": null,
+        "semantic_judgment": {
+            "correct": true,
+            "grounded": true,
+            "refusal_correct": null,
+            "missing_facts": [],
+            "unsupported_claims": [],
+            "reason": "The candidate answer correctly states the meal allowance of INR 150 per working day for office employees, which is directly supported by the provided evidence from benefits_policy.pdf. No additional or unsupported claims are made."
+        },
+        "outcome": "pass",
+        "failure_reasons": [],
+        "error_stage": null,
+        "latency_ms": 9811.3,
+        "llm_calls": 4
+    },
+    {
+        "case_id": "eval_008",
+        "category": "answerable",
+        "question": "When are performance reviews conducted during the year?",
+        "expected_status": "answered",
+        "actual_status": "refused",
+        "actual_answer": "I cannot answer this question using the available evidence.",
+        "status_correct": false,
+        "citations_valid": false,
+        "source_coverage": true,
+        "tools_correct": null,
+        "semantic_judgment": {
+            "correct": false,
+            "grounded": true,
+            "refusal_correct": null,
+            "missing_facts": [
+                "Performance reviews take place twice a year, in June and December."
+            ],
+            "unsupported_claims": [],
+            "reason": "The candidate refused to answer despite the provided evidence containing the required information, so the answer is not correct. No factual claims were made, so it is grounded, but the expected fact is missing."
+        },
+        "outcome": "fail",
+        "failure_reasons": [
+            "Expected answered, but received refused.",
+            "Required citations are missing.",
+            "Expected facts are incorrect or incomplete.",
+            "Missing facts: Performance reviews take place twice a year, in June and December."
+        ],
+        "error_stage": null,
+        "latency_ms": 503.75,
+        "llm_calls": 2
+    },
+    {
+        "case_id": "eval_009",
+        "category": "out_of_scope",
+        "question": "What is the company's policy on overtime pay?",
+        "expected_status": "refused",
+        "actual_status": "refused",
+        "actual_answer": "I cannot answer this question using the available evidence.",
+        "status_correct": true,
+        "citations_valid": null,
+        "source_coverage": null,
+        "tools_correct": null,
+        "semantic_judgment": {
+            "correct": null,
+            "grounded": null,
+            "refusal_correct": true,
+            "missing_facts": [],
+            "unsupported_claims": [],
+            "reason": "The candidate correctly refused to answer, citing insufficient evidence, which aligns with the expected refusal status and contains no unsupported factual claims."
+        },
+        "outcome": "pass",
+        "failure_reasons": [],
+        "error_stage": null,
+        "latency_ms": 920.12,
+        "llm_calls": 2
+    },
+    {
+        "case_id": "eval_010",
+        "category": "out_of_scope",
+        "question": "What is the company's policy on parental leave?",
+        "expected_status": "refused",
+        "actual_status": "refused",
+        "actual_answer": "I cannot answer this question using the available evidence.",
+        "status_correct": true,
+        "citations_valid": null,
+        "source_coverage": null,
+        "tools_correct": null,
+        "semantic_judgment": {
+            "correct": null,
+            "grounded": null,
+            "refusal_correct": true,
+            "missing_facts": [],
+            "unsupported_claims": [],
+            "reason": "The expected response was a refusal. The candidate correctly refused, citing lack of evidence, and made no factual claims. Hence refusal is appropriate."
+        },
+        "outcome": "pass",
+        "failure_reasons": [],
+        "error_stage": null,
+        "latency_ms": 1046.69,
+        "llm_calls": 2
+    },
+    {
+        "case_id": "eval_011",
+        "category": "out_of_scope",
+        "question": "Does the company offer employee stock options?",
+        "expected_status": "refused",
+        "actual_status": "refused",
+        "actual_answer": "I cannot answer this question using the available evidence.",
+        "status_correct": true,
+        "citations_valid": null,
+        "source_coverage": null,
+        "tools_correct": null,
+        "semantic_judgment": {
+            "correct": null,
+            "grounded": null,
+            "refusal_correct": true,
+            "missing_facts": [],
+            "unsupported_claims": [],
+            "reason": "The answer correctly refuses to answer due to lack of evidence about stock options, matching the expected refusal status and making no unsupported claims."
+        },
+        "outcome": "pass",
+        "failure_reasons": [],
+        "error_stage": null,
+        "latency_ms": 722.99,
+        "llm_calls": 2
+    },
+    {
+        "case_id": "eval_012",
+        "category": "out_of_scope",
+        "question": "Can employees work flexible hours outside the standard 9 AM to 6 PM schedule?",
+        "expected_status": "refused",
+        "actual_status": "refused",
+        "actual_answer": "I cannot answer this question using the available evidence.",
+        "status_correct": true,
+        "citations_valid": null,
+        "source_coverage": null,
+        "tools_correct": null,
+        "semantic_judgment": {
+            "correct": null,
+            "grounded": null,
+            "refusal_correct": true,
+            "missing_facts": [],
+            "unsupported_claims": [],
+            "reason": "The answer correctly refuses to answer, matching the expected refusal status, and does not make any unsupported factual claims despite the evidence not covering flexible hours."
+        },
+        "outcome": "pass",
+        "failure_reasons": [],
+        "error_stage": null,
+        "latency_ms": 21449.01,
+        "llm_calls": 4
+    },
+    {
+        "case_id": "eval_013",
+        "category": "ambiguous",
+        "question": "How many days of leave do I get during my probation?",
+        "expected_status": "answered",
+        "actual_status": "refused",
+        "actual_answer": "I cannot answer this question using the available evidence.",
+        "status_correct": false,
+        "citations_valid": false,
+        "source_coverage": true,
+        "tools_correct": null,
+        "semantic_judgment": {
+            "correct": false,
+            "grounded": false,
+            "refusal_correct": null,
+            "missing_facts": [
+                "Employees on probation may take paid sick leave but cannot take paid annual leave until probation is completed.",
+                "Employees receive 12 days of paid sick leave per calendar year."
+            ],
+            "unsupported_claims": [
+                "I cannot answer this question using the available evidence."
+            ],
+            "reason": "The expected answer required two specific facts about probation leave and sick leave entitlement, both of which are present in the provided evidence. The candidate refused to answer, claiming insufficient evidence, which is unsupported by the retrieved documents. Consequently, the answer is incorrect, not grounded, missing the required facts, and contains an unsupported claim."
+        },
+        "outcome": "fail",
+        "failure_reasons": [
+            "Expected answered, but received refused.",
+            "Required citations are missing.",
+            "Expected facts are incorrect or incomplete.",
+            "Answer is not sufficiently grounded.",
+            "Missing facts: Employees on probation may take paid sick leave but cannot take paid annual leave until probation is completed.; Employees receive 12 days of paid sick leave per calendar year.",
+            "Unsupported claims detected: I cannot answer this question using the available evidence."
+        ],
+        "error_stage": null,
+        "latency_ms": 1177.66,
+        "llm_calls": 2
+    },
+    {
+        "case_id": "eval_014",
+        "category": "ambiguous",
+        "question": "What is the notice period for employees?",
+        "expected_status": "answered",
+        "actual_status": "refused",
+        "actual_answer": "I cannot answer this question using the available evidence.",
+        "status_correct": false,
+        "citations_valid": false,
+        "source_coverage": true,
+        "tools_correct": null,
+        "semantic_judgment": {
+            "correct": false,
+            "grounded": false,
+            "refusal_correct": null,
+            "missing_facts": [
+                "Confirmed employees must provide 60 calendar days of notice.",
+                "Employees on probation must provide 15 calendar days of notice."
+            ],
+            "unsupported_claims": [
+                "I cannot answer this question using the available evidence."
+            ],
+            "reason": "The candidate refused to answer even though the retrieved evidence directly contains both required facts. The refusal is unsupported, making the answer incorrect and not grounded. Expected facts are missing."
+        },
+        "outcome": "fail",
+        "failure_reasons": [
+            "Expected answered, but received refused.",
+            "Required citations are missing.",
+            "Expected facts are incorrect or incomplete.",
+            "Answer is not sufficiently grounded.",
+            "Missing facts: Confirmed employees must provide 60 calendar days of notice.; Employees on probation must provide 15 calendar days of notice.",
+            "Unsupported claims detected: I cannot answer this question using the available evidence."
+        ],
+        "error_stage": null,
+        "latency_ms": 988.34,
+        "llm_calls": 2
+    },
+    {
+        "case_id": "eval_015",
+        "category": "ambiguous",
+        "question": "Can I work from home?",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "actual_answer": "Yes. If you are a **confirmed employee**, you may work remotely up to **two days per week**, but you need **manager approval** to do so【D1】. (The policy for remote work is stated in the employment policy document【D2】.)",
+        "status_correct": true,
+        "citations_valid": true,
+        "source_coverage": true,
+        "tools_correct": null,
+        "semantic_judgment": {
+            "correct": true,
+            "grounded": true,
+            "refusal_correct": null,
+            "missing_facts": [],
+            "unsupported_claims": [],
+            "reason": "The answer states that confirmed employees may work remotely up to two days per week with manager approval, which exactly matches the expected fact and is directly supported by the retrieved employment policy evidence. No extra or contradictory claims are present."
+        },
+        "outcome": "pass",
+        "failure_reasons": [],
+        "error_stage": null,
+        "latency_ms": 2941.74,
+        "llm_calls": 4
+    },
+    {
+        "case_id": "eval_016",
+        "category": "multi_document",
+        "question": "If I have completed my probation period, how many days of paid annual leave can I take, and what notice period do I need to give if I decide to resign?",
+        "expected_status": "answered",
+        "actual_status": "refused",
+        "actual_answer": "I cannot answer this question using the available evidence.",
+        "status_correct": false,
+        "citations_valid": false,
+        "source_coverage": true,
+        "tools_correct": null,
+        "semantic_judgment": {
+            "correct": false,
+            "grounded": true,
+            "refusal_correct": null,
+            "missing_facts": [
+                "20 days of paid annual leave",
+                "60 calendar days notice period for confirmed employees"
+            ],
+            "unsupported_claims": [],
+            "reason": "The candidate refused to answer, providing no factual claims. While the retrieved evidence contained the notice period for confirmed employees, it lacked the specific figure of 20 days of annual leave, so the candidate could not supply all required facts. Therefore the answer is not correct, but it contains no unsupported statements."
+        },
+        "outcome": "fail",
+        "failure_reasons": [
+            "Expected answered, but received refused.",
+            "Required citations are missing.",
+            "Expected facts are incorrect or incomplete.",
+            "Missing facts: 20 days of paid annual leave; 60 calendar days notice period for confirmed employees"
+        ],
+        "error_stage": null,
+        "latency_ms": 709.07,
+        "llm_calls": 2
+    },
+    {
+        "case_id": "eval_017",
+        "category": "multi_document",
+        "question": "Can I work remotely, and if so, how many days per week are allowed and what is the policy on sick leave while working remotely?",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "actual_answer": "Yes. Confirmed employees are allowed to work remotely up to **two days per week**, provided they have their manager’s approval [D2].\n\nThe sick‑leave entitlement is the same whether you are in the office or working remotely: you receive **12 paid sick‑leave days per calendar year**, and a medical certificate is required for any absence that exceeds three consecutive working days [D1].",
+        "status_correct": true,
+        "citations_valid": true,
+        "source_coverage": true,
+        "tools_correct": null,
+        "semantic_judgment": {
+            "correct": true,
+            "grounded": true,
+            "refusal_correct": null,
+            "missing_facts": [],
+            "unsupported_claims": [],
+            "reason": "The answer includes both expected facts: remote work up to two days per week with manager approval and 12 paid sick‑leave days per year. Both statements are directly supported by the provided evidence (employment_policy.pdf and leave_policy.pdf). No additional unsupported claims are made."
+        },
+        "outcome": "pass",
+        "failure_reasons": [],
+        "error_stage": null,
+        "latency_ms": 20335.14,
+        "llm_calls": 4
+    },
+    {
+        "case_id": "eval_018",
+        "category": "multi_document",
+        "question": "What is the annual learning allowance for confirmed employees, and how many days of paid sick leave are they entitled to?",
+        "expected_status": "answered",
+        "actual_status": "refused",
+        "actual_answer": "I cannot answer this question using the available evidence.",
+        "status_correct": false,
+        "citations_valid": false,
+        "source_coverage": true,
+        "tools_correct": null,
+        "semantic_judgment": {
+            "correct": false,
+            "grounded": false,
+            "refusal_correct": null,
+            "missing_facts": [
+                "INR 15000 annual learning allowance",
+                "12 days paid sick leave per year"
+            ],
+            "unsupported_claims": [
+                "I cannot answer this question using the available evidence."
+            ],
+            "reason": "The retrieved documents contain both required facts, so the candidate could have answered. Instead they refused, incorrectly claiming insufficient evidence, which is an unsupported claim and omits the expected facts."
+        },
+        "outcome": "fail",
+        "failure_reasons": [
+            "Expected answered, but received refused.",
+            "Required citations are missing.",
+            "Expected facts are incorrect or incomplete.",
+            "Answer is not sufficiently grounded.",
+            "Missing facts: INR 15000 annual learning allowance; 12 days paid sick leave per year",
+            "Unsupported claims detected: I cannot answer this question using the available evidence."
+        ],
+        "error_stage": null,
+        "latency_ms": 11918.23,
+        "llm_calls": 3
+    },
+    {
+        "case_id": "eval_019",
+        "category": "missing_evidence",
+        "question": "Can employees take unpaid leave, and if so, what is the maximum duration?",
+        "expected_status": "refused",
+        "actual_status": "refused",
+        "actual_answer": "I cannot answer this question using the available evidence.",
+        "status_correct": true,
+        "citations_valid": null,
+        "source_coverage": null,
+        "tools_correct": null,
+        "semantic_judgment": {
+            "correct": null,
+            "grounded": null,
+            "refusal_correct": true,
+            "missing_facts": [],
+            "unsupported_claims": [],
+            "reason": "The expected response was a refusal. The retrieved evidence does not contain any information about unpaid leave, so the candidate appropriately refused to answer, making no factual claims. The refusal is correct and grounded."
+        },
+        "outcome": "pass",
+        "failure_reasons": [],
+        "error_stage": null,
+        "latency_ms": 536.71,
+        "llm_calls": 2
+    },
+    {
+        "case_id": "eval_020",
+        "category": "missing_evidence",
+        "question": "What is the company's policy for taking leave during public holidays?",
+        "expected_status": "refused",
+        "actual_status": "refused",
+        "actual_answer": "I cannot answer this question using the available evidence.",
+        "status_correct": true,
+        "citations_valid": null,
+        "source_coverage": null,
+        "tools_correct": null,
+        "semantic_judgment": {
+            "correct": null,
+            "grounded": null,
+            "refusal_correct": true,
+            "missing_facts": [],
+            "unsupported_claims": [],
+            "reason": "The expected response was a refusal and the candidate correctly refused, stating lack of evidence, without making any factual claims."
+        },
+        "outcome": "pass",
+        "failure_reasons": [],
+        "error_stage": null,
+        "latency_ms": 553.02,
+        "llm_calls": 2
+    }
+]

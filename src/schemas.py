@@ -536,3 +536,59 @@ class Scorecard(BaseModel):
     results: list[JudgeResult] = Field(
         default_factory=list
     )
+# PHASE 6 - CRITIC AND OPTIMIZER
+FailureType = Literal[
+    "retrieval_miss",
+    "prompt_defect",
+    "hallucination",
+    "wrong_refusal",
+    "execution_error",
+    "evaluation_defect"
+]
+
+
+class FailureAnalysis(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    case_id: str
+
+    failure_type: FailureType
+
+    reason: str
+
+    suggested_fix: str
+
+
+class OptimizationPatch(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    prompt_addition: str | None = None
+
+    top_k: int | None = Field(
+        default=None,
+        ge=1,
+        le=10
+    )
+
+    reason: str
+
+
+class IterationLog(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    iteration: int = Field(ge=1, le=3)
+
+    failures: list[FailureAnalysis]
+
+    patch: OptimizationPatch
+
+    score_before: float
+
+    score_after: float
+
+    accepted: bool
+
+    reason: str
