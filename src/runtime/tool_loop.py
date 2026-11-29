@@ -127,7 +127,13 @@ def run_tool_loop(
                 }
 
             # Record execution for debugging and evaluation.
+            
+            # Assign a unique evidence reference.
+            reference = f"T{len(tool_history) + 1}"
+
+            # Preserve execution details.
             tool_history.append({
+                "reference": reference,
                 "round": round_number,
                 "tool_call_id": call.id,
                 "name": call.name,
@@ -135,15 +141,23 @@ def run_tool_loop(
                 "result": result
             })
 
-            # Send the result back to the model.
+            # Return the evidence reference to the LLM.
+            tool_message = {
+                "reference": (
+                    reference if result.get("ok") else None
+                ),
+                **result
+            }
+
             messages.append({
                 "role": "tool",
                 "tool_call_id": call.id,
                 "content": json.dumps(
-                    result,
+                    tool_message,
                     ensure_ascii=False
                 )
             })
+
 
     raise RuntimeError(
         "Agent exceeded the maximum execution rounds."

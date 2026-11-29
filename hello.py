@@ -1,64 +1,115 @@
+#one of the sample testing file used for testing, also used fake vectore here.
 
-from pprint import pprint
+from src.schemas import AgentDefinition
 
 from src.llm.groq_provider import GroqProvider
-from src.runtime.tool_loop import run_tool_loop
+
+from src.runtime.agent_runner import AgentRunner
 
 
-llm = GroqProvider()
+class FakeVectorStore:
+
+    def search_documents(
+        self,
+        query,
+        top_k=5
+    ):
+
+        return [
+            {
+                "id": "chunk_001",
+                "source": "policy.txt",
+                "chunk_index": 0,
+                "distance": 0.25,
+                "text": (
+                    "Employees receive 20 days of "
+                    "annual leave."
+                )
+            },
+            {
+                "id": "chunk_002",
+                "source": "policy.txt",
+                "chunk_index": 1,
+                "distance": 0.35,
+                "text": (
+                    "The probation period is "
+                    "six months."
+                )
+            }
+        ][:top_k]
 
 
-print("TEST 1: Calculator agent")
-
-result = run_tool_loop(
-    llm=llm,
-    system_prompt=(
-        "You are a mathematical assistant. "
-        "Always use the calculator for arithmetic."
+agent = AgentDefinition.model_validate({
+    "agent_id": "hr_agent",
+    "name": "HR Policy Assistant",
+    "purpose": "Answer employee HR policy questions.",
+    "system_prompt": (
+        "Answer HR policy questions clearly. "
+        "Use only the supplied policy evidence."
     ),
-    user_prompt="Calculate 137 * 849 + 67.",
-    allowed_tools=["calculator"]
+    "knowledge_base": {
+        "document_dir": "sampledocs/policy",
+        "collection_name": "test_hr_agent"
+    },
+    "tools": []
+})
+
+
+runner = AgentRunner(
+    definition=agent,
+    llm=GroqProvider(),
+    vector_store=FakeVectorStore()
 )
 
-print("ANSWER:", result.answer)
-print("LLM CALLS:", result.llm_calls)
-pprint(result.tool_history)
 
-
-print("\nTEST 2: Procurement agent")
-
-result = run_tool_loop(
-    llm=llm,
-    system_prompt=(
-        "You are a procurement assistant. "
-        "Product information is in catalogue.csv. "
-        "The columns are item_id, name and price. "
-        "Use csv_lookup to obtain exact product prices. "
-        "Use calculator to calculate totals. "
-        "Do not invent prices."
+tests = [
+    (
+        "How many annual leave days do I receive?",
+        "answered"
     ),
-    user_prompt=(
-        "What is the total cost of "
-        "15 oil filters and 5 fuel pumps?"
+    (
+        "How long is the probation period?",
+        "answered"
     ),
-    allowed_tools=["csv_lookup", "calculator"],
-    document_dir="sampledocs"
-)
+    (
+        "Can I carry forward unused annual leave?",
+        "refused"
+    ),
+    (
+        "Write a Python sorting algorithm.",
+        "refused"
+    )
+]
 
-print("ANSWER:", result.answer)
-print("LLM CALLS:", result.llm_calls)
-pprint(result.tool_history)
 
+for question, expected in tests:
 
-print("\nTEST 3: Agent without tools")
+    result = runner.run(question)
 
-result = run_tool_loop(
-    llm=llm,
-    system_prompt="You are a helpful assistant.",
-    user_prompt="Explain what RAG means in one sentence.",
-    allowed_tools=[]
-)
+    print("\n" + "=" * 60)
 
-print("ANSWER:", result.answer)
-print("LLM CALLS:", result.llm_calls)
-pprint(result.tool_history)
+    print("QUESTION:", question)
+
+    print("ANSWER:", result.answer)
+
+    print("STATUS:", result.status)
+
+    print("EXPECTED:", expected)
+
+    print("FAILURE STAGE:", result.failure_stage)
+
+    print("REASON:", result.reason)
+
+    print("CITATIONS:", [
+        citation["reference"]
+        for citation in result.citations
+    ])
+
+    print("LLM CALLS:", result.llm_calls)
+
+    print("LATENCY:", result.latency_ms, "ms")
+
+    print(
+        "TEST:",
+        "PASS" if result.status == expected else "FAIL"
+    )

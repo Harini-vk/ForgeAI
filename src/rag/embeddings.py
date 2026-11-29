@@ -48,18 +48,23 @@ def embed_texts(
     return embeddings.tolist()
 
 
+
 def embed_query(
-    question: str,
+    query: str,
     model_name: str = EMBEDDING_MODEL_NAME,
 ) -> list[float]:
-    """Generate an embedding for a retrieval query."""
-    if not isinstance(question, str):
-        raise TypeError("Question must be a string.")
 
-    if not question.strip():
-        raise ValueError("Question cannot be empty.")
+    if not isinstance(query, str):
+        raise TypeError("Query must be a string.")
 
-    return embed_texts([question], model_name=model_name)[0]
+    if not query.strip():
+        raise ValueError("Query cannot be empty.")
+
+    return embed_texts(
+        [query],
+        model_name=model_name
+    )[0]
+
 
 
 

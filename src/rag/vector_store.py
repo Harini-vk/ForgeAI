@@ -192,15 +192,17 @@ class VectorStore:
         return self.collection.count()
 
     
+    
+    
     def search_documents(
         self,
-        question: str,
+        query: str,
         top_k: int = 3
     ) -> list[dict[str, Any]]:
 
-        if not isinstance(question, str) or not question.strip():
+        if not isinstance(query, str) or not query.strip():
             raise ValueError(
-                "Question must be a non-empty string."
+                "Query must be a non-empty string."
             )
 
         if (
@@ -217,7 +219,7 @@ class VectorStore:
         if count == 0:
             return []
 
-        query_vector = embed_query(question)
+        query_vector = embed_query(query)
 
         results = self.collection.query(
             query_embeddings=[query_vector],
@@ -255,3 +257,14 @@ class VectorStore:
 
         return retrieved
 
+
+    def clear(self) -> None:
+
+        result = self.collection.get(
+            include=[]
+        )
+
+        ids = result["ids"]
+
+        if ids:
+            self.collection.delete(ids=ids)

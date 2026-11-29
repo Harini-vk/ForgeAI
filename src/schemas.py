@@ -1,4 +1,4 @@
-
+from typing import Any
 from typing import Literal
 
 from pydantic import BaseModel, Field, ConfigDict, model_validator
@@ -120,3 +120,84 @@ class AgentDefinition(BaseModel):
     generation: GenerationConfig = Field(
         default_factory=GenerationConfig
     )
+
+
+class EvidenceDecision(BaseModel):
+
+    model_config = ConfigDict(
+        extra="forbid",
+        strict=True
+    )
+
+    status: Literal[
+        "answerable",
+        "needs_tools",
+        "unsupported"
+    ]
+
+    reason: str = Field(min_length=1)
+
+
+
+class GroundednessDecision(BaseModel):
+
+    model_config = ConfigDict(
+        extra="forbid",
+        strict=True
+    )
+
+    grounded: bool
+
+    unsupported_claims: list[str] = Field(
+        default_factory=list
+    )
+
+    reason: str = Field(min_length=1)
+
+
+class AgentRunResult(BaseModel):
+
+    agent_id: str
+
+    question: str
+
+    answer: str
+
+    status: Literal[
+        "answered",
+        "refused",
+        "error"
+    ]
+
+    failure_stage: Literal[
+        "retrieval",
+        "evidence_check",
+        "prompt_builder",
+        "generation",
+        "citation_validation",
+        "groundedness_check"
+    ] | None = None
+
+    reason: str | None = None
+
+    evidence_decision: EvidenceDecision | None = None
+
+    groundedness_decision: GroundednessDecision | None = None
+
+    retrieved_chunks: list[dict[str, Any]] = Field(
+        default_factory=list
+    )
+
+    citations: list[dict[str, Any]] = Field(
+        default_factory=list
+    )
+
+    tool_history: list[dict[str, Any]] = Field(
+        default_factory=list
+    )
+
+    raw_answer: str | None = None
+
+    llm_calls: int = 0
+
+    latency_ms: float = 0.0
