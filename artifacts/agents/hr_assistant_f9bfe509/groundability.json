@@ -1,0 +1,43 @@
+{
+    "assessments": [
+        {
+            "topic": "annual leave",
+            "status": "supported",
+            "reason": "The evidence states employees are entitled to 20 days of annual leave.",
+            "evidence": [
+                "Employees are entitled to 20 days of annual leave."
+            ]
+        },
+        {
+            "topic": "probation",
+            "status": "supported",
+            "reason": "The supplied policy explicitly states the probation requirement for employees.",
+            "evidence": [
+                "Employees must complete six months of probation."
+            ]
+        },
+        {
+            "topic": "salary",
+            "status": "unverified",
+            "reason": "The retrieved evidence does not contain any information about salary.",
+            "evidence": []
+        },
+        {
+            "topic": "promotions",
+            "status": "unverified",
+            "reason": "No evidence about promotions in the supplied document.",
+            "evidence": []
+        }
+    ],
+    "supported_topics": [
+        "annual leave",
+        "probation"
+    ],
+    "partially_supported_topics": [],
+    "unverified_topics": [
+        "salary",
+        "promotions"
+    ],
+    "coverage_score": 0.5,
+    "ready_for_generation": true
+}

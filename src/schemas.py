@@ -201,3 +201,115 @@ class AgentRunResult(BaseModel):
     llm_calls: int = 0
 
     latency_ms: float = 0.0
+
+class ClarifyingQuestion(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    question: str = Field(min_length=1)
+
+    reason: str = Field(min_length=1)
+
+class IntakeDecision(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    questions: list[ClarifyingQuestion] = Field(
+        default_factory=list,
+        max_length=5
+    )
+
+
+class AgentRequirements(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    brief: str = Field(min_length=1)
+
+    name: str = Field(min_length=1)
+
+    purpose: str = Field(min_length=1)
+
+    scope: str = Field(min_length=1)
+
+    audience: str = Field(min_length=1)
+
+    tone: str = Field(min_length=1)
+
+    document_dir: str = Field(min_length=1)
+
+    must_answer_topics: list[str] = Field(
+        min_length=1
+    )
+
+    must_refuse_topics: list[str] = Field(
+        default_factory=list
+    )
+
+    required_capabilities: list[str] = Field(
+        default_factory=list
+    )
+
+    constraints: list[str] = Field(
+        default_factory=list
+    )
+
+    assumptions: list[str] = Field(
+        default_factory=list
+    )
+
+#for groundability while agent(RAG) creation
+
+class GroundabilityAssessment(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    topic: str = Field(min_length=1)
+
+    status: Literal[
+        "supported",
+        "partially_supported",
+        "unverified"
+    ]
+
+    reason: str = Field(min_length=1)
+
+    evidence: list[str] = Field(
+        default_factory=list
+    )
+
+
+class GroundabilityReport(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    assessments: list[GroundabilityAssessment]
+
+    supported_topics: list[str]
+
+    partially_supported_topics: list[str]
+
+    unverified_topics: list[str]
+
+    coverage_score: float = Field(
+        ge=0.0,
+        le=1.0
+    )
+
+    ready_for_generation: bool
+
+#generator schema
+
+class AgentDesign(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    system_prompt: str = Field(min_length=1)
+
+    retrieval: RetrievalConfig
+
+    tools: list[ToolName] = Field(
+        default_factory=list
+    )
+
+    design_reason: str = Field(min_length=1)
