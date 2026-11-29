@@ -1,143 +1,114 @@
 
 from pathlib import Path
-from uuid import uuid4
 
 from src.llm.groq_provider import GroqProvider
 
-from src.rag.vector_store import VectorStore
-
-from src.factory.document_inspector import (
-    inspect_document_folder
-)
-
-from src.factory.intake_interviewer import (
-    run_intake
-)
-
-from src.factory.groundability_guard import (
-    run_groundability_guard
-)
-
-from src.factory.agent_generator import (
-    generate_agent
-)
-
 from src.runtime.definition_io import (
-    save_agent_definition
+    load_agent_definition
+)
+
+from src.runtime.knowledge_base import (
+    prepare_knowledge_base
+)
+
+from src.runtime.agent_runner import AgentRunner
+
+from src.evaluation.eval_generator import (
+    load_evaluation_set
+)
+
+from src.evaluation.eval_runner import (
+    run_evaluation
+)
+
+from src.evaluation.scorecard import (
+    build_scorecard,
+    print_scorecard,
+    save_scorecard
+)
+
+
+# Replace with your actual generated agent folder
+
+agent_dir = Path(
+    "artifacts/agents/hr_assistant_f9bfe509"
 )
 
 
 llm = GroqProvider()
 
-brief = (
-    "Build an HR assistant that answers employee "
-    "questions about annual leave, probation, "
-    "salary and promotions."
-)
 
-document_dir = "sampledocs/hr"
+# Load existing agent
 
-
-# Stage 1: Inspect documents
-
-document_report = inspect_document_folder(
-    document_dir
+definition = load_agent_definition(
+    agent_dir / "agent.json"
 )
 
 
-# Stage 2: Intake
+# Load existing evaluation set
 
-requirements = run_intake(
+evaluation_set = load_evaluation_set(
+    agent_dir / "eval_set.json"
+)
+
+
+# Prepare agent knowledge base
+
+vector_store = prepare_knowledge_base(
+    agent=definition,
+    rebuild=False
+)
+
+
+# Initialize runtime
+
+runner = AgentRunner(
+    definition=definition,
     llm=llm,
-    brief=brief,
-    document_dir=document_dir,
-    unattended=True
+    vector_store=vector_store
 )
 
 
-# Stage 3: Prepare inspection knowledge base
+print("\nStarting baseline evaluation...")
 
-inspection_store = VectorStore(
-    collection_name=f"inspection_{uuid4().hex[:12]}",
-    db_path="artifacts/chroma_db",
-    chunk_size=80,
-    overlap=15
-)
+print("Agent:", definition.name)
 
-index_report = inspection_store.index_documents(
-    document_dir
-)
+print("Cases:", len(evaluation_set.cases))
 
-if index_report["errors"]:
 
-    print("Indexing errors:", index_report["errors"])
+# Execute evaluation
 
-if index_report["total_chunks"] == 0:
+results = run_evaluation(
+    llm=llm,
 
-    raise ValueError(
-        "No document chunks could be indexed."
+    runner=runner,
+
+    definition=definition,
+
+    evaluation_set=evaluation_set,
+
+    checkpoint_path=(
+        agent_dir / "evaluation_results_0.json"
     )
-
-
-# Stage 4: Groundability assessment
-
-groundability = run_groundability_guard(
-    llm=llm,
-    requirements=requirements,
-    vector_store=inspection_store
 )
 
 
-# Stage 5: Agent generation
+# Build baseline scorecard
 
-definition = generate_agent(
-    llm=llm,
-    requirements=requirements,
-    groundability=groundability,
-    document_report=document_report
+scorecard = build_scorecard(
+    agent_id=definition.agent_id,
+    results=results,
+    iteration=0
 )
 
 
-# Stage 6: Save generated artifacts
+print_scorecard(scorecard)
 
-output_dir = (
-    Path("artifacts/agents")
-    / definition.agent_id
-)
 
-output_dir.mkdir(
-    parents=True,
-    exist_ok=True
-)
-
-(output_dir / "requirements.json").write_text(
-    requirements.model_dump_json(indent=4),
-    encoding="utf-8"
-)
-
-(output_dir / "groundability.json").write_text(
-    groundability.model_dump_json(indent=4),
-    encoding="utf-8"
-)
-
-agent_path = save_agent_definition(
-    definition,
-    output_dir / "agent.json"
+output_path = save_scorecard(
+    scorecard,
+    agent_dir / "scorecard_0.json"
 )
 
 
-# Stage 7: Display results
-
-print("\n" + "=" * 60)
-
-print("AGENT GENERATED SUCCESSFULLY")
-
-print("=" * 60)
-
-print(definition.model_dump_json(indent=4))
-
-print("\nArtifacts saved to:", output_dir)
-
-print("\nStart chatting using:")
-
-print(f'python chat.py --agent "{agent_path}" --debug')
+print("\nScorecard saved to:", output_path)

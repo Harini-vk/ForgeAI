@@ -313,3 +313,226 @@ class AgentDesign(BaseModel):
     )
 
     design_reason: str = Field(min_length=1)
+
+# ==========================================
+# PHASE 5 - EVALUATION SCHEMAS
+# ==========================================
+
+
+EvalCategory = Literal[
+    "answerable",
+    "out_of_scope",
+    "ambiguous",
+    "multi_document",
+    "missing_evidence",
+    "tool_dependent"
+]
+
+
+ExpectedStatus = Literal[
+    "answered",
+    "refused"
+]
+
+class ExpectedEvidence(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    source: str = Field(min_length=1)
+
+    quote: str = Field(min_length=1)
+
+    page: int | None = Field(
+        default=None,
+        ge=1
+    )
+
+    row: int | None = Field(
+        default=None,
+        ge=1
+    )
+
+
+class EvalCase(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    case_id: str = Field(min_length=1)
+
+    category: EvalCategory
+
+    question: str = Field(min_length=1)
+
+    expected_status: ExpectedStatus
+
+    expected_facts: list[str] = Field(
+        default_factory=list
+    )
+
+    expected_evidence: list[ExpectedEvidence] = Field(
+        default_factory=list
+    )
+
+    required_tools: list[ToolName] = Field(
+        default_factory=list
+    )
+
+    reason: str = Field(min_length=1)
+
+class EvalSet(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    agent_id: str = Field(min_length=1)
+
+    cases: list[EvalCase] = Field(
+        min_length=20
+    )
+
+    generation_notes: list[str] = Field(
+        default_factory=list
+    )
+
+
+class SemanticJudgment(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    correct: bool | None
+
+    grounded: bool | None
+
+    refusal_correct: bool | None
+
+    missing_facts: list[str] = Field(
+        default_factory=list
+    )
+
+    unsupported_claims: list[str] = Field(
+        default_factory=list
+    )
+
+    reason: str = Field(min_length=1)
+
+
+class JudgeResult(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    case_id: str = Field(min_length=1)
+
+    category: EvalCategory
+
+    question: str
+
+    expected_status: ExpectedStatus
+
+    actual_status: Literal[
+        "answered",
+        "refused",
+        "error"
+    ]
+
+    actual_answer: str
+
+    status_correct: bool
+
+    citations_valid: bool | None = None
+
+    source_coverage: bool | None = None
+
+    tools_correct: bool | None = None
+
+    semantic_judgment: SemanticJudgment | None = None
+
+    outcome: Literal[
+        "pass",
+        "fail",
+        "error"
+    ]
+
+    failure_reasons: list[str] = Field(
+        default_factory=list
+    )
+
+    error_stage: str | None = None
+
+    latency_ms: float = Field(
+        default=0.0,
+        ge=0
+    )
+
+    llm_calls: int = Field(
+        default=0,
+        ge=0
+    )
+
+
+class Scorecard(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    agent_id: str
+
+    iteration: int = Field(
+        default=0,
+        ge=0,
+        le=3
+    )
+
+    total_cases: int = Field(ge=0)
+
+    passed_cases: int = Field(ge=0)
+
+    failed_cases: int = Field(ge=0)
+
+    error_cases: int = Field(ge=0)
+
+    pass_rate: float = Field(
+        ge=0.0,
+        le=1.0
+    )
+
+    correctness_rate: float | None = Field(
+        default=None,
+        ge=0.0,
+        le=1.0
+    )
+
+    groundedness_rate: float | None = Field(
+        default=None,
+        ge=0.0,
+        le=1.0
+    )
+
+    refusal_accuracy: float | None = Field(
+        default=None,
+        ge=0.0,
+        le=1.0
+    )
+
+    citation_compliance: float | None = Field(
+        default=None,
+        ge=0.0,
+        le=1.0
+    )
+
+    tool_compliance: float | None = Field(
+        default=None,
+        ge=0.0,
+        le=1.0
+    )
+
+    average_latency_ms: float = Field(
+        default=0.0,
+        ge=0
+    )
+
+    total_llm_calls: int = Field(
+        default=0,
+        ge=0
+    )
+
+    results: list[JudgeResult] = Field(
+        default_factory=list
+    )

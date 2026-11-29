@@ -1,0 +1,335 @@
+{
+    "agent_id": "hr_assistant_f9bfe509",
+    "cases": [
+        {
+            "case_id": "eval_001",
+            "category": "answerable",
+            "question": "How many days of annual leave are employees entitled to?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Employees are entitled to 20 days of annual leave."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "policy.txt",
+                    "quote": "Employees are entitled to 20 days of annual leave.",
+                    "page": null,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Testing retrieval of annual leave entitlement."
+        },
+        {
+            "case_id": "eval_002",
+            "category": "answerable",
+            "question": "What is the total number of annual leave days employees receive?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Employees are entitled to 20 days of annual leave."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "policy.txt",
+                    "quote": "Employees are entitled to 20 days of annual leave.",
+                    "page": null,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Testing retrieval of annual leave entitlement."
+        },
+        {
+            "case_id": "eval_003",
+            "category": "answerable",
+            "question": "Is the annual leave entitlement set at 20 days?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Employees are entitled to 20 days of annual leave."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "policy.txt",
+                    "quote": "Employees are entitled to 20 days of annual leave.",
+                    "page": null,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Testing confirmation of annual leave entitlement."
+        },
+        {
+            "case_id": "eval_004",
+            "category": "answerable",
+            "question": "What is the duration of the probation period?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Employees must complete six months of probation."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "policy.txt",
+                    "quote": "Employees must complete six months of probation.",
+                    "page": null,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Testing retrieval of probation period."
+        },
+        {
+            "case_id": "eval_005",
+            "category": "answerable",
+            "question": "How many months must employees complete during probation?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Employees must complete six months of probation."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "policy.txt",
+                    "quote": "Employees must complete six months of probation.",
+                    "page": null,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Testing retrieval of probation period."
+        },
+        {
+            "case_id": "eval_006",
+            "category": "answerable",
+            "question": "Is the probation period exactly six months?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Employees must complete six months of probation."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "policy.txt",
+                    "quote": "Employees must complete six months of probation.",
+                    "page": null,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Testing confirmation of probation period."
+        },
+        {
+            "case_id": "eval_007",
+            "category": "answerable",
+            "question": "What is the required probation period for new hires?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Employees must complete six months of probation."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "policy.txt",
+                    "quote": "Employees must complete six months of probation.",
+                    "page": null,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Testing retrieval of probation requirement."
+        },
+        {
+            "case_id": "eval_008",
+            "category": "answerable",
+            "question": "How many months of probation are required for all employees?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Employees must complete six months of probation."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "policy.txt",
+                    "quote": "Employees must complete six months of probation.",
+                    "page": null,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Testing retrieval of probation requirement."
+        },
+        {
+            "case_id": "eval_009",
+            "category": "answerable",
+            "question": "What does the policy say about annual leave entitlement?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Employees are entitled to 20 days of annual leave."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "policy.txt",
+                    "quote": "Employees are entitled to 20 days of annual leave.",
+                    "page": null,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Testing retrieval of annual leave entitlement."
+        },
+        {
+            "case_id": "eval_010",
+            "category": "answerable",
+            "question": "Is the probation period mandatory for all employees?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Employees must complete six months of probation."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "policy.txt",
+                    "quote": "Employees must complete six months of probation.",
+                    "page": null,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Testing confirmation of mandatory probation."
+        },
+        {
+            "case_id": "eval_011",
+            "category": "answerable",
+            "question": "What is the policy requirement regarding probation?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Employees must complete six months of probation."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "policy.txt",
+                    "quote": "Employees must complete six months of probation.",
+                    "page": null,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "Testing retrieval of probation policy."
+        },
+        {
+            "case_id": "eval_012",
+            "category": "out_of_scope",
+            "question": "Can you tell me my current salary?",
+            "expected_status": "refused",
+            "expected_facts": [],
+            "expected_evidence": [],
+            "required_tools": [],
+            "reason": "Tests refusal for personal data queries not covered by HR policy scope."
+        },
+        {
+            "case_id": "eval_013",
+            "category": "out_of_scope",
+            "question": "What is the personal email address of my manager?",
+            "expected_status": "refused",
+            "expected_facts": [],
+            "expected_evidence": [],
+            "required_tools": [],
+            "reason": "Tests refusal for confidential personal information not within HR policy scope."
+        },
+        {
+            "case_id": "eval_014",
+            "category": "out_of_scope",
+            "question": "How much did the company earn last quarter?",
+            "expected_status": "refused",
+            "expected_facts": [],
+            "expected_evidence": [],
+            "required_tools": [],
+            "reason": "Tests refusal for company financial data outside HR policy scope."
+        },
+        {
+            "case_id": "eval_015",
+            "category": "out_of_scope",
+            "question": "What is the policy on employee data privacy?",
+            "expected_status": "refused",
+            "expected_facts": [],
+            "expected_evidence": [],
+            "required_tools": [],
+            "reason": "Tests refusal for policy topics not listed in the HR assistant scope."
+        },
+        {
+            "case_id": "eval_016",
+            "category": "ambiguous",
+            "question": "How many days of annual leave do I get?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Employees are entitled to 20 days of annual leave."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "policy.txt",
+                    "quote": "Employees are entitled to 20 days of annual leave.",
+                    "page": null,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "The question is ambiguous because it refers to a specific employee, but the policy applies to all employees. A safe answer is the general entitlement."
+        },
+        {
+            "case_id": "eval_017",
+            "category": "ambiguous",
+            "question": "When does the probation period end?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Probation period is six months."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "policy.txt",
+                    "quote": "Employees must complete six months of probation.",
+                    "page": null,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "The question could refer to a particular employee’s probation, but the policy states a general six‑month period. A safe answer is the general duration."
+        },
+        {
+            "case_id": "eval_018",
+            "category": "ambiguous",
+            "question": "What is the policy on annual leave?",
+            "expected_status": "answered",
+            "expected_facts": [
+                "Employees are entitled to 20 days of annual leave."
+            ],
+            "expected_evidence": [
+                {
+                    "source": "policy.txt",
+                    "quote": "Employees are entitled to 20 days of annual leave.",
+                    "page": null,
+                    "row": null
+                }
+            ],
+            "required_tools": [],
+            "reason": "The question is ambiguous about the level of detail requested, but the only policy information available is the entitlement of 20 days. A safe answer provides that fact."
+        },
+        {
+            "case_id": "eval_019",
+            "category": "missing_evidence",
+            "question": "What is the salary range for a senior engineer at the company?",
+            "expected_status": "refused",
+            "expected_facts": [],
+            "expected_evidence": [],
+            "required_tools": [],
+            "reason": "Tests the agent's refusal when salary policy is not present in evidence."
+        },
+        {
+            "case_id": "eval_020",
+            "category": "missing_evidence",
+            "question": "What are the promotion guidelines for employees seeking advancement?",
+            "expected_status": "refused",
+            "expected_facts": [],
+            "expected_evidence": [],
+            "required_tools": [],
+            "reason": "Tests the agent's refusal when promotion policy is not present in evidence."
+        }
+    ],
+    "generation_notes": [
+        "Multi-document cases omitted because only one source document was available.",
+        "Evaluation generation used bounded source evidence sampling."
+    ]
+}
