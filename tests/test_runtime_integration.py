@@ -1,6 +1,7 @@
 
 # Testing file for generic agent runner and groundedness and also for citation validiation
 
+from src.runtime.definition_io import save_agent_definition
 
 from src.schemas import AgentDefinition
 
@@ -79,6 +80,15 @@ procurement_agent = AgentDefinition.model_validate({
     ]
 })
 
+save_agent_definition(
+    hr_agent,
+    "artifacts/agents/hr_agent.json"
+)
+
+save_agent_definition(
+    procurement_agent,
+    "artifacts/agents/procurement_agent.json"
+)
 
 llm = GroqProvider()
 

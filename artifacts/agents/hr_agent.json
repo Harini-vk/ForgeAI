@@ -1,0 +1,25 @@
+{
+    "agent_id": "hr_agent",
+    "name": "HR Policy Assistant",
+    "purpose": "Answer employee HR policy questions.",
+    "system_prompt": "Explain employee policies clearly and professionally. Do not invent undocumented policies.",
+    "knowledge_base": {
+        "document_dir": "sampledocs/hr",
+        "collection_name": "integration_hr"
+    },
+    "retrieval": {
+        "chunk_size": 80,
+        "overlap": 15,
+        "top_k": 3
+    },
+    "tools": [],
+    "output_contract": {
+        "require_citations": true,
+        "refuse_unsupported": true,
+        "refusal_message": "I cannot answer this question using the available evidence."
+    },
+    "generation": {
+        "temperature": 0.0,
+        "max_tokens": 2048
+    }
+}
