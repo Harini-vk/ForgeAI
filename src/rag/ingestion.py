@@ -8,7 +8,7 @@ import pymupdf
 import csv
 
 
-SUPPORTED_EXTENSIONS = {".txt", ".md",".pdf",".csv",".docx"}
+SUPPORTED_EXTENSIONS = {".txt", ".md",".pdf",".csv"}
 
 
 def load_sections(

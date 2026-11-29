@@ -219,6 +219,8 @@ class AgentRunner:
                     evidence=all_evidence,
                     require_citations=True
                 )
+                print("\nDEBUG RAW ANSWER:", repr(loop_result.answer))
+                print("DEBUG AVAILABLE REFERENCES:", list(all_evidence.keys()))
 
             except ValueError as exc:
 

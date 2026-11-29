@@ -53,16 +53,30 @@ MANDATORY RUNTIME RULES:
         sections.append("""
 CITATION RULES:
 
-- Cite document evidence using [D1], [D2], etc.
-- Cite successful tool results using [T1], [T2], etc.
-- Place citations near the claims they support.
-- Cite every important factual claim.
-- Use only reference identifiers actually provided.
-- Never invent citations.
-- Do not cite failed tool executions.
-- For calculations based on retrieved facts,
-  cite both the input evidence and calculation result.
-- A refusal does not require citations.
+- Every factual answer MUST contain valid citations.
+- Use document references such as [D1] or [D2].
+- Use tool references such as [T1] or [T2].
+- Use the exact reference identifiers supplied
+  in document evidence and successful tool results.
+- Never invent reference identifiers.
+- Never cite failed tool executions.
+- Do not omit citations after using tools.
+
+For calculations, cite the evidence supporting
+the input values and the calculator result.
+
+Example:
+The unit price is 450 [T1].
+The total for 15 units is 6750 [T2].
+
+Before returning your final answer, verify that
+all important factual claims have citations.
+
+An answer without required citations will be rejected
+by the application.
+
+Only the configured refusal message is exempt
+from citation requirements.
 """)
 
     if contract.refuse_unsupported:
